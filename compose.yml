@@ -1,0 +1,32 @@
+name: mpei-devops-lab3
+
+services:
+  db:
+    image: postgis/postgis:17-3.6
+    environment:
+      POSTGRES_DB: moscow_events
+      POSTGRES_USER: postgres
+      # Учебный пароль
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lab3_local_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    image: ghcr.io/nelkor/moscow-events:latest
+    environment:
+      PG_HOST: db
+      PG_DB_NAME: moscow_events
+      PG_USER_NAME: postgres
+      PG_USER_PASSWORD: ${DB_PASSWORD:-lab3_local_password}
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
