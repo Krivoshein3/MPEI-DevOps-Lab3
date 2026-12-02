@@ -58,7 +58,7 @@ docker compose logs --tail=100 backend
 | Сервис | Назначение |
 | --- | --- |
 | `frontend` | Собирается из `frontend/Dockerfile`. NGINX отдаёт HTML, CSS и JavaScript, а запросы `/api/`, документацию и проверки здоровья передаёт бэкенду. |
-| `backend` | Готовый образ `ghcr.io/nelkor/moscow-events:1.0.0`. Предоставляет API, создаёт схему и заполняет пустую базу. |
+| `backend` | Готовый образ `ghcr.io/nelkor/moscow-events:latest`. Предоставляет API, создаёт схему и заполняет пустую базу. |
 | `db` | Образ `postgis/postgis:17-3.6`: PostgreSQL 17 с расширением PostGIS для географических данных бэкенда. |
 
 Compose автоматически создаёт общую сеть. В ней имена сервисов работают как DNS-имена: `backend` подключается к `db`, а NGINX — к `backend`. `localhost` внутри контейнера означал бы сам этот контейнер.

@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
 
   backend:
-    image: ghcr.io/nelkor/moscow-events:1.0.0
+    image: ghcr.io/nelkor/moscow-events:latest
     environment:
       PG_HOST: db
       PG_PORT: "5432"
